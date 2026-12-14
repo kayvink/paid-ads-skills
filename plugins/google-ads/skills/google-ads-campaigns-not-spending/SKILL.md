@@ -154,13 +154,13 @@ SELECT
   campaign.target_roas.target_roas,
   campaign.maximize_conversions.target_cpa_micros,
   campaign.maximize_conversion_value.target_roas,
-  campaign.start_date,
-  campaign.end_date
+  campaign.start_date_time,
+  campaign.end_date_time
 FROM campaign
 WHERE campaign.id IN (<flagged_campaign_ids>)
 ```
 
-`primary_status_reasons` names Google's own reason when there is one (for example a budget, bidding, policy or "not started yet" reason). Use it to firm up a medium or low row. A `start_date` in the future is an intentional idle campaign, not a fault. A target CPA far below the campaign's historical CPA, or a target ROAS far above it, prices the campaign out of auctions; see `references/smart-bidding-mechanics.md` for why tightening a struggling campaign shrinks auction participation. A campaign that recently switched strategy may still be in learning (`references/learning-phase-thresholds.md`).
+`primary_status_reasons` names Google's own reason when there is one (for example a budget, bidding, policy or "not started yet" reason). Use it to firm up a medium or low row. A `start_date_time` in the future is an intentional idle campaign, not a fault. A target CPA far below the campaign's historical CPA, or a target ROAS far above it, prices the campaign out of auctions; see `references/smart-bidding-mechanics.md` for why tightening a struggling campaign shrinks auction participation. A campaign that recently switched strategy may still be in learning (`references/learning-phase-thresholds.md`).
 
 If the probes still don't explain a row, keep it at "Needs investigation" and list what to check by hand: bid floor against auction price, geo and audience size, conversion goal eligibility, ad schedule.
 
@@ -227,7 +227,7 @@ Read them as a delivery diagnosis:
   - `medium`: rank-lost IS > 20% or budget-lost IS > 10% on a campaign with at least 100 spend in 30 days.
   - `low`: absolute-top IS < 30%.
 - Within a severity, sort by confidence then budget (zero-impression rows) or by spend (the rest).
-- A campaign whose flight in `ads/media-plan.md` hasn't started, or whose `start_date` is in the future, is listed as "scheduled", not flagged.
+- A campaign whose flight in `ads/media-plan.md` hasn't started, or whose `start_date_time` is in the future, is listed as "scheduled", not flagged.
 - Respect memory: acknowledged idle campaigns go in the per-account summary only.
 - Report the daily budget at risk per currency; never add up budgets in different currencies.
 
